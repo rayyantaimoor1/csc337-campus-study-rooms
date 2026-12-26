@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-barlow);
+  --font-sign: var(--font-barlow-condensed);
+}
+
+@theme {
+  --color-ink: #16211d;
+  --color-muted: #52605a;
+  --color-ground: #f1f4f2;
+  --color-line: #d3dad6;
+  --color-sign: #ffc928;
+  --color-go: #11694a;
+  --color-stop: #a8261c;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-go);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded bg-ink px-5 font-semibold text-white hover:bg-go disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-sign {
+    @apply bg-sign text-ink hover:bg-white;
+  }
+  .btn-quiet {
+    @apply border border-ink bg-transparent text-ink hover:bg-ink hover:text-white;
+  }
+  .field {
+    @apply min-h-11 w-full rounded border border-muted bg-white px-3 aria-invalid:border-2 aria-invalid:border-stop;
+  }
+  .panel {
+    @apply rounded border border-line bg-white p-5 sm:p-6;
+  }
+  .page {
+    @apply mx-auto w-full max-w-6xl px-5 py-10;
+  }
+  .page-title {
+    @apply font-sign text-4xl font-semibold sm:text-5xl;
+  }
+  .text-link {
+    @apply font-semibold underline decoration-2 underline-offset-4 hover:text-go;
+  }
+}

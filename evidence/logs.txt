@@ -1,0 +1,24 @@
+# One request, sent with a chosen correlation ID
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-072" http://localhost:3000/api/health
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+x-correlation-id: exam-FA23-BCS-072
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cache-control: no-store
+content-type: application/json
+Date: Sat, 26 Dec 2026 07:02:03 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"healthy","uptime":2,"timestamp":"2026-12-26T07:02:03.085Z","dependencies":{"api":"up"}}
+
+# Log lines of the Next.js app for that request
+{"level":30,"time":1798268523045,"service":"booking-web","correlationId":"exam-FA23-BCS-072","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":1798268523084,"service":"booking-web","correlationId":"exam-FA23-BCS-072","method":"GET","path":"/resources","status":200,"durationMs":28,"msg":"booking api responded"}
+{"level":30,"time":1798268523085,"service":"booking-web","correlationId":"exam-FA23-BCS-072","dependencies":{"api":"up"},"msg":"health check completed"}
+
+# Log line of the booking API for the same request (the ID is forwarded)
+{"level":30,"time":1798268523079,"service":"booking-api","correlationId":"exam-FA23-BCS-072","method":"GET","path":"/api/v1/resources","status":200,"durationMs":1,"msg":"api request completed"}
