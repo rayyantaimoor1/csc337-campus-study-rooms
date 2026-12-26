@@ -4,10 +4,16 @@ CSC337 Advanced Web Technologies, Lab Final. Muhammad Rayyan Taimoor Khan, FA23-
 
 A Next.js frontend for the Campus Resource Booking Service, **variant 2**: students book study rooms, and an overlapping time slot returns 409.
 
+| | |
+| --- | --- |
+| Live site | https://csc337-campus-study-rooms.vercel.app |
+| Health check | https://csc337-campus-study-rooms.vercel.app/api/health |
+| Booking API | https://csc337-booking-api.vercel.app/api/v1/resources |
+
 - Repository root: the Next.js 15 app (TypeScript, Tailwind CSS 4, TanStack Query 5, Auth.js 5, pino)
 - [`backend/`](backend): the Express 5 API it talks to
 - [`DECISIONS.md`](DECISIONS.md): the rendering strategy of each page
-- [`evidence/`](evidence): test output, logs and page screenshots
+- [`evidence/`](evidence): test output, logs, and screenshots of the local and live site
 
 ## Run it
 

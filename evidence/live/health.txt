@@ -1,0 +1,5 @@
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-072" https://csc337-campus-study-rooms.vercel.app/api/health
+HTTP/1.1 200 OK
+X-Correlation-Id: exam-FA23-BCS-072
+
+{"status":"healthy","uptime":67,"timestamp":"2026-12-26T07:13:37.477Z","dependencies":{"api":"up"}}
